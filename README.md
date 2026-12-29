@@ -4,7 +4,7 @@ Static status snapshot of the Royal Agentic Enterprises x402 fleet (data as of 2
 
 **Public URL:** https://bshelby88.github.io/rae-fleet-dashboard/
 
-**Fleet status:** The RAEN fleet was wound down on 2026-12-16. The only live x402 seller is `shipgate402` (RAEN Core): https://shipgate402.fly.dev
+**Fleet status (2026-12-29):** The RAEN fleet was wound down on 2026-12-16 and restored on 2026-12-28/29. As of 2026-12-29, 54 Fly apps have started machines and 15 x402 endpoints answered HTTP 402 with the canonical `payTo`, including `shipgate402` (RAEN Core): https://shipgate402.fly.dev
 
 **Historical snapshot contents:** 9 x402 microservices on Base USDC, 14 endpoints, $0.01–$0.75 per call. These service entries are historical and are not live.
 
