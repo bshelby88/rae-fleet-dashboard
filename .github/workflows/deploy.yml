@@ -1,6 +1,12 @@
 # ---------------------------------------------------------------------------
 # Deploy rae-fleet-dashboard to Cloudflare Pages
-# Requires: CF_ACCOUNT_ID, CF_API_TOKEN secrets
+#
+# The live site is GitHub Pages:
+#   https://bshelby88.github.io/rae-fleet-dashboard/
+#
+# Cloudflare Pages is optional: it requires the CF_ACCOUNT_ID and
+# CF_API_TOKEN repository secrets. When those secrets are absent (as in this
+# repository) the deploy step is skipped instead of failing the run.
 # ---------------------------------------------------------------------------
 name: Deploy to Cloudflare Pages
 
@@ -22,7 +28,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Cloudflare credentials
+        id: cf
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_API_TOKEN" ] && [ -n "$CF_ACCOUNT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Cloudflare secrets CF_API_TOKEN / CF_ACCOUNT_ID are not configured; skipping Cloudflare Pages deploy. Live site: https://bshelby88.github.io/rae-fleet-dashboard/"
+          fi
+
       - name: Deploy to Cloudflare Pages
+        if: steps.cf.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}

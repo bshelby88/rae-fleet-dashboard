@@ -1,19 +1,21 @@
 # RAE Fleet Dashboard
 
-Live status dashboard for the Royal Agentic Enterprises x402 fleet.
+Static status snapshot of the Royal Agentic Enterprises x402 fleet (data as of 2026-09-26). **This is not a live dashboard.**
 
 **Public URL:** https://bshelby88.github.io/rae-fleet-dashboard/
 
-**Services:** 9 production x402 microservices on Base USDC, 14 endpoints, $0.01–$0.75 per call.
+**Fleet status:** The RAEN fleet was wound down on 2026-12-16. The only live x402 seller is `shipgate402` (RAEN Core): https://shipgate402.fly.dev
 
-**Honest revenue:** $0.00 — zero external customers have paid. Internal transfers are `VALIDATION_ONLY`.
+**Historical snapshot contents:** 9 x402 microservices on Base USDC, 14 endpoints, $0.01–$0.75 per call. These service entries are historical and are not live.
 
-**Fleet USDC:** ~$134.19 across 3 wallets (eth_call consensus, 3 RPCs).
+**Canonical treasury / payTo:** `0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f`
+The retired treasury `0x7861db4efc14a1ed5dd8c96c528a3796560f1393` is not a valid payTo.
 
-**Canonical money truth:** `eth_call balanceOf` on USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` across ≥2 RPCs.
+**Canonical money truth:** `eth_call balanceOf` on Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` across ≥2 RPCs. Balances and revenue on the snapshot page are historical (2026-09-26); current verified figures are maintained in RAEN's audit reports.
+
+## Deployment
+- The live site is served by GitHub Pages.
+- `.github/workflows/deploy.yml` can optionally publish to Cloudflare Pages when `CF_ACCOUNT_ID` and `CF_API_TOKEN` repository secrets are configured; without them the deploy step is skipped.
 
 ## Links
 - [awesome-x402 PR #1631](https://github.com/xpaysh/awesome-x402/pull/1631)
-- [Tipjar (live)](https://headline-forwarding-snow-verified.trycloudflare.com/.well-known/x402)
-- [Sentry Forge](https://sentry-forge-x402.fly.dev/.well-known/x402.json)
-- [Dispatch](https://dispatch-x402.fly.dev/.well-known/x402.json)
